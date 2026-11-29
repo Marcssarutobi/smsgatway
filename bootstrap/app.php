@@ -13,6 +13,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Derrière le proxy HTTPS de l'hébergeur (Render) : sans cela, les liens
+        // signés (vérification d'e-mail) et les URL en https sont faux.
+        $middleware->trustProxies(at: '*');
+
         $middleware->alias([
             'device.auth' => \App\Http\Middleware\DeviceAuth::class,
             'api.key' => \App\Http\Middleware\ApiKeyAuth::class,
